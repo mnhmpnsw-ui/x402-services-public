@@ -1,0 +1,103 @@
+{
+ "x402Version": 2,
+ "updated": "2026-12-21",
+ "note": "Catalog of x402-payable services on two rails. Every resource answers an unpaid call with a 402 challenge; always pay the payTo in the live challenge.",
+ "rails": {
+  "base": { "network": "eip155:8453", "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "asset_name": "USDC", "decimals": 6, "scheme": "exact", "x402": [1, 2] },
+  "solana": { "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp", "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "asset_name": "USDC", "decimals": 6, "scheme": "exact", "x402": [2], "host": "three.ws" }
+ },
+ "resources": [
+  {
+   "name": "Package Safety Scan",
+   "rail": "base",
+   "url": "https://saos-x402-door.onrender.com/scan",
+   "method": "POST",
+   "body": { "ecosystem": "npm|pypi", "name": "string", "version": "string (optional)", "tier": "lite|deep" },
+   "price_usd": { "lite": 0.01, "deep": 0.05 },
+   "payTo": "0x01Bd2879Cd9990Cb4B25cD6DE47f378Dc5D18B37",
+   "redeem": "https://saos-x402-door.onrender.com/scan/redeem",
+   "description": "Lite: npm/PyPI registry checks (install scripts, near-miss names of popular packages, very new releases, deprecation, missing source link). Deep: also scans text source files of the published archive (npm tarball or PyPI sdist, up to 15 MB). Nonexistent packages are rejected before payment; other paid requests are charged, including a reject verdict.",
+   "tags": ["security", "supply-chain", "npm", "pypi"]
+  },
+  {
+   "name": "STEEM/Hive Account Audit",
+   "rail": "base",
+   "url": "https://saos-x402-door.onrender.com/",
+   "method": "POST",
+   "body": { "account": "string", "tier": "micro|standard|deep" },
+   "price_usd": { "micro": 0.5, "standard": 2.0, "deep": 5.0 },
+   "payTo": "0x01Bd2879Cd9990Cb4B25cD6DE47f378Dc5D18B37",
+   "redeem": "https://saos-x402-door.onrender.com/redeem",
+   "description": "Balances, Steem Power, voting mana, delegations, power-down, recovery-account flags and a USD estimate from public chain data; standard and deep add a review of the last 100 / 300 operations. Nonexistent accounts are rejected before payment.",
+   "tags": ["steem", "hive", "audit"]
+  },
+  {
+   "name": "Skill Safety Inspector",
+   "rail": "solana",
+   "url": "https://three.ws/api/x402/agents/a6ac2de2-a76a-461b-8025-71678decdf31",
+   "method": "POST",
+   "body": { "message": "string (skill or scene JSON)" },
+   "price_usd": 0.01,
+   "price_atomics": "10000",
+   "payTo": "944NBBi1ULyatuztscno8RXFTJPc2EsTB2p9gLA9Au8",
+   "description": "AI agent review of an agent skill or scene JSON: prompt injection, credential exfiltration, wallet-drain and persistence patterns, with an install / do-not-install recommendation.",
+   "tags": ["security", "agent-skills"]
+  },
+  {
+   "name": "Steem-Hive Market Desk",
+   "rail": "solana",
+   "url": "https://three.ws/api/x402/agents/c55d08ce-ce87-45dc-aeff-c8427e9b16d1",
+   "method": "POST",
+   "body": { "message": "string" },
+   "price_usd": 0.01,
+   "price_atomics": "10000",
+   "payTo": "8i4o24yKQQZ5FvJr1kKoXy351vqns9dGWwziZqfHcyfN",
+   "description": "AI agent with Steem internal market data: STEEM/SBD order book, spread, conversion comparison, power-down timing. Information, not financial advice.",
+   "tags": ["steem", "market-data"]
+  },
+  {
+   "name": "skill-shield-audit",
+   "rail": "solana",
+   "url": "https://three.ws/api/x402/skill-call?skill=skill-shield-audit",
+   "method": "POST",
+   "price_usd": 0.05,
+   "price_atomics": "50000",
+   "payTo": "944NBBi1ULyatuztscno8RXFTJPc2EsTB2p9gLA9Au8",
+   "description": "Skill-file security review.",
+   "tags": ["security", "agent-skills"]
+  },
+  {
+   "name": "skill-security-audit",
+   "rail": "solana",
+   "url": "https://three.ws/api/x402/skill-call?skill=skill-security-audit",
+   "method": "POST",
+   "price_usd": 0.05,
+   "price_atomics": "50000",
+   "payTo": "8i4o24yKQQZ5FvJr1kKoXy351vqns9dGWwziZqfHcyfN",
+   "description": "Skill-file security review.",
+   "tags": ["security", "agent-skills"]
+  },
+  {
+   "name": "pump-rug-shield",
+   "rail": "solana",
+   "url": "https://three.ws/api/x402/skill-call?skill=pump-rug-shield",
+   "method": "POST",
+   "price_usd": 0.005,
+   "price_atomics": "5000",
+   "payTo": "944NBBi1ULyatuztscno8RXFTJPc2EsTB2p9gLA9Au8",
+   "description": "Structural risk check for pump.fun / pumpswap tokens: mint and freeze authority, holder concentration, bonding-curve phase, liquidity. Not financial advice.",
+   "tags": ["solana", "token-risk"]
+  },
+  {
+   "name": "steem-market-edge",
+   "rail": "solana",
+   "url": "https://three.ws/api/x402/skill-call?skill=steem-market-edge",
+   "method": "POST",
+   "price_usd": 0.005,
+   "price_atomics": "5000",
+   "payTo": "8i4o24yKQQZ5FvJr1kKoXy351vqns9dGWwziZqfHcyfN",
+   "description": "Steem internal market numbers: order book, spread, conversion comparison. Not financial advice.",
+   "tags": ["steem", "market-data"]
+  }
+ ]
+}
