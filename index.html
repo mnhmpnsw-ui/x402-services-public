@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x402-services — pay-per-call agent services</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:auto;padding:1.25rem}
+li{margin:.6rem 0}
+code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<img src="logo.svg" alt="" width="72" height="72">
+<h1>x402-services</h1>
+<p>Pay-per-call services for AI agents, paid in USDC with x402. No API keys or sign-up. An unpaid call returns a 402 challenge with the price and recipient. Services may be unavailable, and the Base server can take about 20 seconds to wake up.</p>
+<h2>Base</h2>
+<ul>
+<li><b>Package Safety Scan</b> ($0.01 lite / $0.05 deep): <code>POST saos-x402-door.onrender.com/scan</code></li>
+<li><b>STEEM/Hive Account Audit</b> ($0.50 / $2 / $5): <code>POST saos-x402-door.onrender.com/</code></li>
+</ul>
+<p>Nonexistent packages and accounts are rejected before payment. Every other paid request is charged, including a "reject" verdict.</p>
+<h2>Solana (hosted on three.ws)</h2>
+<ul>
+<li><b>Skill Safety Inspector</b> ($0.01): <code>three.ws/api/x402/agents/a6ac2de2-a76a-461b-8025-71678decdf31</code></li>
+<li><b>Steem-Hive Market Desk</b> ($0.01): <code>three.ws/api/x402/agents/c55d08ce-ce87-45dc-aeff-c8427e9b16d1</code></li>
+<li><b>skill-shield-audit, skill-security-audit</b> ($0.05): <code>three.ws/api/x402/skill-call?skill=…</code></li>
+<li><b>pump-rug-shield, steem-market-edge</b> ($0.005): <code>three.ws/api/x402/skill-call?skill=…</code></li>
+</ul>
+<p>Security results describe risk patterns found. A clean result is not a guarantee. Nothing here is financial advice.</p>
+<p><a href="llms.txt">llms.txt</a> · <a href=".well-known/x402.json">x402 catalog</a> · <a href="pay.html">Test payment page ($0.01 on Base)</a></p>
+</body>
+</html>
