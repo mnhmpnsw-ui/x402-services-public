@@ -1,0 +1,25 @@
+# x402-services
+
+> Pay-per-call services for AI agents, paid in USDC with x402. No API keys or sign-up. An unpaid call returns a 402 challenge with price, network, token and payTo; pay it and retry.
+
+## Base (USDC on Base mainnet, eip155:8453)
+
+- [Package Safety Scan](https://saos-x402-door.onrender.com/scan): POST {"ecosystem":"npm|pypi","name":"...","version":"optional","tier":"lite|deep"}. $0.01 lite / $0.05 deep. Lite checks registry data (install scripts, near-miss names of popular packages, very new releases, deprecation, missing source link). Deep also scans text source files of the published archive (npm tarball or PyPI sdist, up to 15 MB; files up to 2 MB; up to 4,000 files). Nonexistent packages are rejected before payment; every other paid request is charged, including a "reject" verdict.
+- [STEEM/Hive Account Audit](https://saos-x402-door.onrender.com/): POST {"account":"...","tier":"micro|standard|deep"}. $0.50 / $2.00 / $5.00. Balances, Steem Power, voting mana, delegations, power-down, recovery-account flags, USD estimate; standard and deep add a review of the last 100 / 300 operations. Nonexistent accounts are rejected before payment.
+- Settled but undelivered: POST /redeem {txid, account} or POST /scan/redeem {txid, ecosystem, name, version, tier}; the payment is checked on chain first.
+- payTo 0x01Bd2879Cd9990Cb4B25cD6DE47f378Dc5D18B37, USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, scheme exact (EIP-3009), x402 v1 and v2. Free host: the first call after a quiet period can take about 20 seconds.
+
+## Solana (USDC on Solana mainnet, hosted on three.ws)
+
+AI agents and skills on three.ws; answers come from a language model with live data and can be wrong.
+
+- [Skill Safety Inspector](https://three.ws/api/x402/agents/a6ac2de2-a76a-461b-8025-71678decdf31): POST {"message":"<skill JSON>"}. $0.01. Prompt injection, credential exfiltration, wallet-drain and persistence patterns; install / do-not-install recommendation.
+- [Steem-Hive Market Desk](https://three.ws/api/x402/agents/c55d08ce-ce87-45dc-aeff-c8427e9b16d1): POST {"message":"..."}. $0.01. Steem internal market data: order book, spread, conversion comparison, power-down timing.
+- [skill-shield-audit](https://three.ws/api/x402/skill-call?skill=skill-shield-audit): $0.05. Skill-file security review.
+- [skill-security-audit](https://three.ws/api/x402/skill-call?skill=skill-security-audit): $0.05. Skill-file security review.
+- [pump-rug-shield](https://three.ws/api/x402/skill-call?skill=pump-rug-shield): $0.005. Structural risk check for pump.fun / pumpswap tokens.
+- [steem-market-edge](https://three.ws/api/x402/skill-call?skill=steem-market-edge): $0.005. Steem internal market numbers.
+
+## Limits
+
+A clean security result is not a guarantee. Market, audit and token outputs are information, not financial advice.
