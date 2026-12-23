@@ -1,7 +1,10 @@
 {
  "x402Version": 2,
- "updated": "2026-12-21",
+ "updated": "2026-12-23",
  "note": "Catalog of x402-payable services on two rails. Every resource answers an unpaid call with a 402 challenge; always pay the payTo in the live challenge.",
+ "disclosures": [
+  "Each skill-call endpoint also serves a second x402-v2 accepts option: 10 THREE (mint FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump, 6 decimals) paying to the same payTo address as the USDC option; the USD value of 10 THREE is not quoted and must not be assumed. Verified against all four live skill-call challenges on 2026-12-23; agent endpoints (/api/x402/agents/<id>) are USDC-only and carry no second option."
+ ],
  "rails": {
   "base": { "network": "eip155:8453", "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "asset_name": "USDC", "decimals": 6, "scheme": "exact", "x402": [1, 2] },
   "solana": { "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp", "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "asset_name": "USDC", "decimals": 6, "scheme": "exact", "x402": [2], "host": "three.ws" }
