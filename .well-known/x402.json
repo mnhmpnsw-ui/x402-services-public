@@ -1,6 +1,6 @@
 {
  "x402Version": 2,
- "updated": "2026-12-21",
+ "updated": "2026-12-25",
  "note": "Catalog of x402-payable services on two rails. Every resource answers an unpaid call with a 402 challenge; always pay the payTo in the live challenge.",
  "rails": {
   "base": { "network": "eip155:8453", "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "asset_name": "USDC", "decimals": 6, "scheme": "exact", "x402": [1, 2] },
@@ -14,7 +14,7 @@
    "method": "POST",
    "body": { "ecosystem": "npm|pypi", "name": "string", "version": "string (optional)", "tier": "lite|deep" },
    "price_usd": { "lite": 0.01, "deep": 0.05 },
-   "payTo": "0x01Bd2879Cd9990Cb4B25cD6DE47f378Dc5D18B37",
+   "payTo": "0x46B2B44bFC8c885682A8dB05160d13E08d158cf7",
    "redeem": "https://saos-x402-door.onrender.com/scan/redeem",
    "description": "Lite: npm/PyPI registry checks (install scripts, near-miss names of popular packages, very new releases, deprecation, missing source link). Deep: also scans text source files of the published archive (npm tarball or PyPI sdist, up to 15 MB). Nonexistent packages are rejected before payment; other paid requests are charged, including a reject verdict.",
    "tags": ["security", "supply-chain", "npm", "pypi"]
@@ -26,7 +26,7 @@
    "method": "POST",
    "body": { "account": "string", "tier": "micro|standard|deep" },
    "price_usd": { "micro": 0.5, "standard": 2.0, "deep": 5.0 },
-   "payTo": "0x01Bd2879Cd9990Cb4B25cD6DE47f378Dc5D18B37",
+   "payTo": "0x46B2B44bFC8c885682A8dB05160d13E08d158cf7",
    "redeem": "https://saos-x402-door.onrender.com/redeem",
    "description": "Balances, Steem Power, voting mana, delegations, power-down, recovery-account flags and a USD estimate from public chain data; standard and deep add a review of the last 100 / 300 operations. Nonexistent accounts are rejected before payment.",
    "tags": ["steem", "hive", "audit"]

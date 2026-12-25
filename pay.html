@@ -15,14 +15,14 @@ button{font:inherit;width:100%;padding:12px;margin:6px 0;cursor:pointer}
 <body>
 <h1>תשלום x402 — 0.01 USDC ברשת Base</h1>
 <p>חתימה אחת, בלי גז. תמורת התשלום: סריקת בטיחות לחבילה npm:left-pad.</p>
-<p>בארנק צריך להופיע בדיוק: סכום <b>10000</b> (כלומר 0.01 USDC), נמען <bdi>0x01Bd2879Cd9990Cb4B25cD6DE47f378Dc5D18B37</bdi>. אם מופיע משהו אחר, אל תחתמו.</p>
+<p>בארנק צריך להופיע בדיוק: סכום <b>10000</b> (כלומר 0.01 USDC), נמען <bdi>0x46B2B44bFC8c885682A8dB05160d13E08d158cf7</bdi>. אם מופיע משהו אחר, אל תחתמו.</p>
 <button id="payBtn">חבר ארנק ושלם $0.01</button>
 <p id="status" role="status"></p>
 <script>
 'use strict';
 // Everything that gets signed is fixed here. Nothing comes from the URL or from the server.
 const SCAN = 'https://saos-x402-door.onrender.com/scan';
-const PAY_TO = '0x01Bd2879Cd9990Cb4B25cD6DE47f378Dc5D18B37';
+const PAY_TO = '0x46B2B44bFC8c885682A8dB05160d13E08d158cf7';
 const USDC = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
 const PRICE = '10000';
 const BODY = JSON.stringify({ ecosystem: 'npm', name: 'left-pad', tier: 'lite' });
