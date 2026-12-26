@@ -1,6 +1,6 @@
 {
  "x402Version": 2,
- "updated": "2026-12-23",
+ "updated": "2026-12-26",
  "note": "Catalog of x402-payable services on two rails. Every resource answers an unpaid call with a 402 challenge; always pay the payTo in the live challenge.",
  "disclosures": [
   "Each skill-call endpoint also serves a second x402-v2 accepts option: 10 THREE (mint FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump, 6 decimals) paying to the same payTo address as the USDC option; the USD value of 10 THREE is not quoted and must not be assumed. Verified against all four live skill-call challenges on 2026-12-23; agent endpoints (/api/x402/agents/<id>) are USDC-only and carry no second option."
@@ -17,7 +17,7 @@
    "method": "POST",
    "body": { "ecosystem": "npm|pypi", "name": "string", "version": "string (optional)", "tier": "lite|deep" },
    "price_usd": { "lite": 0.01, "deep": 0.05 },
-   "payTo": "0x01Bd2879Cd9990Cb4B25cD6DE47f378Dc5D18B37",
+   "payTo": "0x46B2B44bFC8c885682A8dB05160d13E08d158cf7",
    "redeem": "https://saos-x402-door.onrender.com/scan/redeem",
    "description": "Lite: npm/PyPI registry checks (install scripts, near-miss names of popular packages, very new releases, deprecation, missing source link). Deep: also scans text source files of the published archive (npm tarball or PyPI sdist, up to 15 MB). Nonexistent packages are rejected before payment; other paid requests are charged, including a reject verdict.",
    "tags": ["security", "supply-chain", "npm", "pypi"]
@@ -29,7 +29,7 @@
    "method": "POST",
    "body": { "account": "string", "tier": "micro|standard|deep" },
    "price_usd": { "micro": 0.5, "standard": 2.0, "deep": 5.0 },
-   "payTo": "0x01Bd2879Cd9990Cb4B25cD6DE47f378Dc5D18B37",
+   "payTo": "0x46B2B44bFC8c885682A8dB05160d13E08d158cf7",
    "redeem": "https://saos-x402-door.onrender.com/redeem",
    "description": "Balances, Steem Power, voting mana, delegations, power-down, recovery-account flags and a USD estimate from public chain data; standard and deep add a review of the last 100 / 300 operations. Nonexistent accounts are rejected before payment.",
    "tags": ["steem", "hive", "audit"]

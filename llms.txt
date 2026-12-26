@@ -7,7 +7,7 @@
 - [Package Safety Scan](https://saos-x402-door.onrender.com/scan): POST {"ecosystem":"npm|pypi","name":"...","version":"optional","tier":"lite|deep"}. $0.01 lite / $0.05 deep. Lite checks registry data (install scripts, near-miss names of popular packages, very new releases, deprecation, missing source link). Deep also scans text source files of the published archive (npm tarball or PyPI sdist, up to 15 MB; files up to 2 MB; up to 4,000 files). Nonexistent packages are rejected before payment; every other paid request is charged, including a "reject" verdict.
 - [STEEM/Hive Account Audit](https://saos-x402-door.onrender.com/): POST {"account":"...","tier":"micro|standard|deep"}. $0.50 / $2.00 / $5.00. Balances, Steem Power, voting mana, delegations, power-down, recovery-account flags, USD estimate; standard and deep add a review of the last 100 / 300 operations. Nonexistent accounts are rejected before payment.
 - Settled but undelivered: POST /redeem {txid, account} or POST /scan/redeem {txid, ecosystem, name, version, tier}; the payment is checked on chain first.
-- payTo 0x01Bd2879Cd9990Cb4B25cD6DE47f378Dc5D18B37, USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, scheme exact (EIP-3009), x402 v1 and v2. Free host: the first call after a quiet period can take about 20 seconds.
+- payTo 0x46B2B44bFC8c885682A8dB05160d13E08d158cf7, USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, scheme exact (EIP-3009), x402 v1 and v2. Free host: the first call after a quiet period can take about 20 seconds.
 
 ## Solana (USDC on Solana mainnet, hosted on three.ws)
 
