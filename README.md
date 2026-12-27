@@ -10,17 +10,17 @@ Services can be offline. The Base server runs on a free host, so the first call 
 
 | Service | Endpoint | Price | What you get |
 |---|---|---|---|
-| **Package Safety Scan** | `POST https://saos-scan-door.onrender.com/scan` with `{"ecosystem":"npm\|pypi","name":"<package>","version":"<optional>","tier":"lite\|deep"}` | $0.01 lite, $0.05 deep | **Lite** reads npm or PyPI registry data and flags install scripts, names one letter away from a popular package, very new releases, deprecation, and missing source links. **Deep** also downloads the published archive (npm tarball or PyPI source distribution, up to 15 MB) and checks its text source files (up to 2 MB each, up to 4,000 files) for malware, wallet-drainer, data-exfiltration and obfuscation patterns. PyPI releases with no source distribution are checked from registry data only. |
-| **STEEM/Hive Account Audit** | `POST https://saos-scan-door.onrender.com/` with `{"account":"<steem-or-hive-account>","tier":"micro\|standard\|deep"}` | $0.50 micro, $2.00 standard, $5.00 deep | Balances, Steem Power, voting mana, delegations, power-down state, recovery-account flags and a USD estimate, read from public chain data. Standard adds a review of the last 100 account operations. Deep reviews the last 300 and prices SBD from the internal order book. |
+| **Package Safety Scan** | `POST https://saos-scan-door.onrender.com/scan` with `{"ecosystem":"npm\|pypi","name":"<package>","version":"<optional>","tier":"lite\|deep"}` | $0.01 lite, $0.05 deep | **Lite** reads npm or PyPI registry data and flags install scripts, names one letter away from a popular package, very new releases, deprecation, and missing source links. **Deep** also downloads the published archive (npm tarball or PyPI source distribution, up to 15 MB) and checks its text source files (up to 2 MB each, up to 4,000 files) for known malware, wallet-drainer and obfuscation patterns. It can miss plain code that sends your environment variables or keys to a stranger. PyPI releases with no source distribution are checked from registry data only. |
+| **STEEM/Hive Account Audit** | `POST https://saos-scan-door.onrender.com/` with `{"account":"<steem-or-hive-account>","tier":"micro\|standard\|deep","chain":"<optional: steem\|hive>"}` | $0.50 micro, $2.00 standard, $5.00 deep | Balances, Steem or Hive Power, voting mana, delegations, power-down state, recovery-account flags and a USD estimate, read from public chain data. Standard adds a review of the last 100 account operations. Deep reviews the last 300 and prices SBD or HBD from the internal order book. Without `chain`, STEEM is looked at first, then Hive. |
 
-Recipient (`payTo`) for both: `0x46B2B44bFC8c885682A8dB05160d13E08d158cf7`. Token: USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` (6 decimals). Scheme: `exact` (EIP-3009), x402 v1 and v2. Settlement runs through a public Base mainnet facilitator named in the challenge.
+Recipient (`payTo`) for both: `0x46B2B44bFC8c885682A8dB05160d13E08d158cf7`. Token: USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` (6 decimals). Scheme: `exact` (EIP-3009), x402 v1 and v2. Payments are settled by a public facilitator for Base mainnet; `GET /scan/status` names the one that the scan uses.
 
 ### What you are charged for
 
-- A request for a package, version or account that does not exist is rejected **before** payment, so you are not charged.
+- A paid request for a package, version, account or tier that does not exist is refused **before** the payment is settled, so you are not charged.
 - Every other paid request is charged, including a package that comes back with a `reject` verdict. The verdict is what you pay for.
-- If your payment settles but the result does not reach you, ask again with the transaction hash. The server checks the payment on chain before it answers:
-  - audits: `POST https://saos-scan-door.onrender.com/redeem` with `{"txid":"0x…","account":"…"}`
+- One payment buys one request. If it settles but the result does not reach you, ask for the same result again with the transaction hash, within an hour of the payment. Later it works only while the server still has its record of the payment, and a restart can lose it. The server checks the payment on chain before it answers:
+  - audits: `POST https://saos-scan-door.onrender.com/redeem` with `{"txid":"0x…","account":"…","chain":"…"}`
   - scans: `POST https://saos-scan-door.onrender.com/scan/redeem` with `{"txid":"0x…","ecosystem":"…","name":"…","version":"…","tier":"…"}`
 
 ## Solana (USDC on Solana mainnet, hosted on three.ws)
